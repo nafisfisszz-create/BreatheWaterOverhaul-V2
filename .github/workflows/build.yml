@@ -17,14 +17,14 @@ jobs:
 
       - name: Extract v0.5.0 source
         run: |
-          test -f BreatheWaterOverhaul-source-v0_5_0.zip
+          test -f BreatheWaterOverhaul-source-v0_5_0-fixed.zip
           mkdir -p /tmp/bwo-source
-          unzip -q BreatheWaterOverhaul-source-v0_5_0.zip -d /tmp/bwo-source
+          unzip -q BreatheWaterOverhaul-source-v0_5_0-fixed.zip -d /tmp/bwo-source
           cp -a /tmp/bwo-source/. .
           git show HEAD:.github/workflows/build.yml > /tmp/bwo-build.yml
           mkdir -p .github/workflows
           cp /tmp/bwo-build.yml .github/workflows/build.yml
-          rm BreatheWaterOverhaul-source-v0_5_0.zip
+          rm BreatheWaterOverhaul-source-v0_5_0-fixed.zip
           echo "Extracted source tree:"
           find . -maxdepth 2 -type f | sort | head -80
 
