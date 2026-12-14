@@ -23,6 +23,8 @@ jobs:
           mkdir -p /tmp/bwo-source
           unzip -q source-v0.5.0.zip -d /tmp/bwo-source
           cp -a /tmp/bwo-source/. .
+          git show HEAD:.github/workflows/build.yml > /tmp/bwo-build.yml
+          cp /tmp/bwo-build.yml .github/workflows/build.yml
           rm source-v0.5.0.zip
 
       - name: Set up JDK 21
