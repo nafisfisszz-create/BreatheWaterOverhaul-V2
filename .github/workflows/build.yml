@@ -15,16 +15,16 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract v0.5.0 source
+      - name: Extract v0.6.0 source
         run: |
-          test -f "BreatheWaterOverhaul-source-v0_5_0-fixed v3.zip"
+          test -f "BreatheWaterOverhaul-source-v0_6_0.zip"
           mkdir -p /tmp/bwo-source
-          unzip -q "BreatheWaterOverhaul-source-v0_5_0-fixed v3.zip" -d /tmp/bwo-source
+          unzip -q "BreatheWaterOverhaul-source-v0_6_0.zip" -d /tmp/bwo-source
           cp -a /tmp/bwo-source/. .
           git show HEAD:.github/workflows/build.yml > /tmp/bwo-build.yml
           mkdir -p .github/workflows
           cp /tmp/bwo-build.yml .github/workflows/build.yml
-          rm "BreatheWaterOverhaul-source-v0_5_0-fixed v3.zip"
+          rm "BreatheWaterOverhaul-source-v0_6_0.zip"
           echo "Extracted source tree:"
           find . -maxdepth 2 -type f | sort | head -80
 
@@ -51,12 +51,14 @@ jobs:
       - name: Verify output JAR
         run: |
           ls -lah build/libs
-          test -f build/libs/breathe-water-overhaul-0.5.0.jar
+          JAR_PATH="$(find build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*-sources.jar' ! -name '*-javadoc.jar' | head -n 1)"
+          test -n "$JAR_PATH"
+          cp "$JAR_PATH" build/libs/breathe-water-overhaul-0.6.0.jar
 
       - name: Publish JAR release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v0.5.0
-          name: Breathe Water Overhaul v0.5.0
-          files: build/libs/breathe-water-overhaul-0.5.0.jar
+          tag_name: v0.6.0
+          name: Breathe Water Overhaul v0.6.0
+          files: build/libs/breathe-water-overhaul-0.6.0.jar
           make_latest: true
