@@ -53,7 +53,10 @@ jobs:
           ls -lah build/libs
           JAR_PATH="$(find build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*-sources.jar' ! -name '*-javadoc.jar' | head -n 1)"
           test -n "$JAR_PATH"
-          cp "$JAR_PATH" build/libs/breathe-water-overhaul-0.6.0.jar
+          if [ "$JAR_PATH" != "build/libs/breathe-water-overhaul-0.6.0.jar" ]; then
+            cp "$JAR_PATH" build/libs/breathe-water-overhaul-0.6.0.jar
+          fi
+          test -s build/libs/breathe-water-overhaul-0.6.0.jar
 
       - name: Publish JAR release
         uses: softprops/action-gh-release@v2
