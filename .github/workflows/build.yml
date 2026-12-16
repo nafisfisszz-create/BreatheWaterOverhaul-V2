@@ -15,16 +15,16 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract v0.6.0 source
+      - name: Extract v0.6.1 source
         run: |
-          test -f "BreatheWaterOverhaul-source-v0_6_0.zip"
+          test -f "BreatheWaterOverhaul-source-v0_6_1.zip"
           mkdir -p /tmp/bwo-source
-          unzip -q "BreatheWaterOverhaul-source-v0_6_0.zip" -d /tmp/bwo-source
+          unzip -q "BreatheWaterOverhaul-source-v0_6_1.zip" -d /tmp/bwo-source
           cp -a /tmp/bwo-source/. .
           git show HEAD:.github/workflows/build.yml > /tmp/bwo-build.yml
           mkdir -p .github/workflows
           cp /tmp/bwo-build.yml .github/workflows/build.yml
-          rm "BreatheWaterOverhaul-source-v0_6_0.zip"
+          rm "BreatheWaterOverhaul-source-v0_6_1.zip"
           echo "Extracted source tree:"
           find . -maxdepth 2 -type f | sort | head -80
 
@@ -61,7 +61,7 @@ jobs:
       - name: Publish JAR release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v0.6.0
-          name: Breathe Water Overhaul v0.6.0
+          tag_name: v0.6.1
+          name: Breathe Water Overhaul v0.6.1
           files: build/libs/breathe-water-overhaul-0.6.0.jar
           make_latest: true
