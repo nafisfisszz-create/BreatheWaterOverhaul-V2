@@ -15,16 +15,16 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract v0.6.1 source
+      - name: Extract v0.6.2 source
         run: |
-          test -f "BreatheWaterOverhaul-source-v0_6_1.zip"
+          test -f "BreatheWaterOverhaul-source-v0_6_2.zip"
           mkdir -p /tmp/bwo-source
-          unzip -q "BreatheWaterOverhaul-source-v0_6_1.zip" -d /tmp/bwo-source
+          unzip -q "BreatheWaterOverhaul-source-v0_6_2.zip" -d /tmp/bwo-source
           cp -a /tmp/bwo-source/. .
           git show HEAD:.github/workflows/build.yml > /tmp/bwo-build.yml
           mkdir -p .github/workflows
           cp /tmp/bwo-build.yml .github/workflows/build.yml
-          rm "BreatheWaterOverhaul-source-v0_6_1.zip"
+          rm "BreatheWaterOverhaul-source-v0_6_2.zip"
           echo "Extracted source tree:"
           find . -maxdepth 2 -type f | sort | head -80
 
@@ -53,15 +53,15 @@ jobs:
           ls -lah build/libs
           JAR_PATH="$(find build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*-sources.jar' ! -name '*-javadoc.jar' | head -n 1)"
           test -n "$JAR_PATH"
-          if [ "$JAR_PATH" != "build/libs/breathe-water-overhaul-0.6.1.jar" ]; then
-            cp "$JAR_PATH" build/libs/breathe-water-overhaul-0.6.1.jar
+          if [ "$JAR_PATH" != "build/libs/breathe-water-overhaul-0.6.2.jar" ]; then
+            cp "$JAR_PATH" build/libs/breathe-water-overhaul-0.6.2.jar
           fi
-          test -s build/libs/breathe-water-overhaul-0.6.1.jar
+          test -s build/libs/breathe-water-overhaul-0.6.2.jar
 
       - name: Publish JAR release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v0.6.1
-          name: Breathe Water Overhaul v0.6.1
-          files: build/libs/breathe-water-overhaul-0.6.1.jar
+          tag_name: v0.6.2
+          name: Breathe Water Overhaul v0.6.2
+          files: build/libs/breathe-water-overhaul-0.6.2.jar
           make_latest: true
