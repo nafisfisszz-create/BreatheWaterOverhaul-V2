@@ -45,13 +45,17 @@ jobs:
         run: |
           gradle --no-daemon clean build -Pmc_target=1.21.1
           mkdir -p release-jars
-          cp build/libs/*.jar release-jars/breathe-water-overhaul-0.7.0-mc1.21.1-1.21.8.jar
+          JAR="$(find build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*-sources.jar' ! -name '*-javadoc.jar' | head -n 1)"
+          test -n "$JAR"
+          cp "$JAR" release-jars/breathe-water-overhaul-0.7.0-mc1.21.1-1.21.8.jar
           rm -rf build
 
       - name: Build Modern release (Minecraft 1.21.9–1.21.11)
         run: |
           gradle --no-daemon clean build -Pmc_target=1.21.11
-          cp build/libs/*.jar release-jars/breathe-water-overhaul-0.7.0-mc1.21.9-1.21.11.jar
+          JAR="$(find build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*-sources.jar' ! -name '*-javadoc.jar' | head -n 1)"
+          test -n "$JAR"
+          cp "$JAR" release-jars/breathe-water-overhaul-0.7.0-mc1.21.9-1.21.11.jar
           test -s release-jars/breathe-water-overhaul-0.7.0-mc1.21.1-1.21.8.jar
           test -s release-jars/breathe-water-overhaul-0.7.0-mc1.21.9-1.21.11.jar
 
